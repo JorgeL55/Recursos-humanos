@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nómina - Sistema de Recursos Humanos</title>
+  
+</head>
+<style>
+    /* ==== ESTILOS GENERALES ==== */
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  background-color: #f4f6f9;
+  color: #333;
+}
+
+header {
+  background-color: #004aad;
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+nav {
+  background-color: #00337a;
+  display: flex;
+  justify-content: center;
+  padding: 10px 0;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 0 20px;
+  padding: 8px 15px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  background-color: #0056b3;
+}
+
+/* ==== CONTENIDO PRINCIPAL ==== */
+main {
+  padding: 20px;
+}
+
+.seccion {
+  display: none;
+}
+
+.seccion.activa {
+  display: block;
+  animation: fadeIn 0.3s ease-in;
+}
+
+/* ==== FORMULARIOS ==== */
+form {
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+form h2 {
+  color: #004aad;
+  margin-bottom: 15px;
+}
+
+input, select, textarea, button {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+button {
+  background-color: #007bff;
+  color: white;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+/* ==== TABLAS ==== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background-color: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+th, td {
+  padding: 10px 15px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+th {
+  background-color: #004aad;
+  color: white;
+}
+
+tr:hover {
+  background-color: #f1f5ff;
+}
+
+/* ==== PIE DE PÁGINA ==== */
+footer {
+  text-align: center;
+  background-color: #002b5b;
+  color: white;
+  padding: 15px;
+  position: relative;
+  bottom: 0;
+  width: 100%;
+}
+
+/* ==== ANIMACIONES ==== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+  </style>
+
+<body>
+  <header>
+    <h1>💼 Sistema de Recursos Humanos</h1>
+    <h2>Gestión de Nómina</h2>
+  </header>
+
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="empleados.html">Empleados</a>
+    <a href="contratos.html">Contratos</a>
+    <a href="vacaciones.html">Vacaciones</a>
+    <a href="sueldos.html">Sueldos</a>
+    
+    
+    
+    
+  </nav>
+
+  <main>
+    <section>
+      <form id="formNomina">
+        <h2>🧾 Registrar Pago de Nómina</h2>
+
+        <label>Nombre del Empleado</label>
+        <input type="text" id="nombreEmpleado" placeholder="Ej: Juan Pérez" required>
+
+        <label>Sueldo Base (Bs.)</label>
+        <input type="number" id="sueldoBase" placeholder="Ej: 3500" required>
+
+        <label>Bonificación (Bs.)</label>
+        <input type="number" id="bono" placeholder="Ej: 200">
+
+        <label>Descuento (Bs.)</label>
+        <input type="number" id="descuento" placeholder="Ej: 150">
+
+        <button type="submit">💾 Guardar Nómina</button>
+      </form>
+
+      <table id="tablaNomina">
+        <thead>
+          <tr>
+            <th>Empleado</th>
+            <th>Sueldo Base</th>
+            <th>Bonificación</th>
+            <th>Descuento</th>
+            <th>Total Neto</th>
+            <th>Fecha</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Sistema de Recursos Humanos | Desarrollado por Jorge Luis</p>
+  </footer>
+
+  <script>
+    // =============================
+    // NÓMINA - SISTEMA DE PAGOS
+    // =============================
+
+    const formNomina = document.getElementById("formNomina");
+    const tablaNomina = document.querySelector("#tablaNomina tbody");
+
+    // Recuperar datos desde localStorage o iniciar vacío
+    let registros = JSON.parse(localStorage.getItem("nomina")) || [];
+
+    // Mostrar los registros guardados
+    function mostrarNomina() {
+      tablaNomina.innerHTML = "";
+      registros.forEach((r) => {
+        const fila = `
+          <tr>
+            <td>${r.empleado}</td>
+            <td>${r.sueldoBase.toFixed(2)} Bs.</td>
+            <td>${r.bono.toFixed(2)} Bs.</td>
+            <td>${r.descuento.toFixed(2)} Bs.</td>
+            <td><strong>${r.total.toFixed(2)} Bs.</strong></td>
+            <td>${r.fecha}</td>
+          </tr>`;
+        tablaNomina.innerHTML += fila;
+      });
+    }
+
+    // Guardar nuevo registro
+    formNomina.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const empleado = document.getElementById("nombreEmpleado").value;
+      const sueldoBase = parseFloat(document.getElementById("sueldoBase").value) || 0;
+      const bono = parseFloat(document.getElementById("bono").value) || 0;
+      const descuento = parseFloat(document.getElementById("descuento").value) || 0;
+      const total = sueldoBase + bono - descuento;
+      const fecha = new Date().toLocaleDateString();
+
+      const registro = { empleado, sueldoBase, bono, descuento, total, fecha };
+      registros.push(registro);
+      localStorage.setItem("nomina", JSON.stringify(registros));
+
+      mostrarNomina();
+      formNomina.reset();
+    });
+
+    mostrarNomina();
+  </script>
+</body>
+</html>

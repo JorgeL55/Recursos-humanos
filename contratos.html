@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión de Contratos | Recursos Humanos</title>
+  <style>
+    /* ==== ESTILOS GENERALES ==== */
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  background-color: #f4f6f9;
+  color: #333;
+}
+
+header {
+  background-color: #004aad;
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+nav {
+  background-color: #00337a;
+  display: flex;
+  justify-content: center;
+  padding: 10px 0;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 0 20px;
+  padding: 8px 15px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  background-color: #0056b3;
+}
+
+/* ==== CONTENIDO PRINCIPAL ==== */
+main {
+  padding: 20px;
+}
+
+.seccion {
+  display: none;
+}
+
+.seccion.activa {
+  display: block;
+  animation: fadeIn 0.3s ease-in;
+}
+
+/* ==== FORMULARIOS ==== */
+form {
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+form h2 {
+  color: #004aad;
+  margin-bottom: 15px;
+}
+
+input, select, textarea, button {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+button {
+  background-color: #007bff;
+  color: white;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+/* ==== TABLAS ==== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background-color: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+th, td {
+  padding: 10px 15px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+th {
+  background-color: #004aad;
+  color: white;
+}
+
+tr:hover {
+  background-color: #f1f5ff;
+}
+
+/* ==== PIE DE PÁGINA ==== */
+footer {
+  text-align: center;
+  background-color: #002b5b;
+  color: white;
+  padding: 15px;
+  position: relative;
+  bottom: 0;
+  width: 100%;
+}
+
+/* ==== ANIMACIONES ==== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+  </style>
+
+</head>
+<body>
+
+  <header>
+    <h1>📄 Sistema de Contratos - Recursos Humanos</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="empleados.html">Empleados</a>
+    <a href="sueldos.html">Sueldos</a>
+    <a href="vacaciones.html">Vacaciones</a>
+    <a href="nomina.html">Nomina</a>
+
+  </nav>
+
+  <main>
+    <section>
+      <form id="formContrato">
+        <h2>Registrar Nuevo Contrato</h2>
+        <input type="text" id="nombreEmpleado" placeholder="Nombre del Empleado" required>
+        <input type="text" id="puesto" placeholder="Puesto de Trabajo" required>
+        <input type="date" id="fechaInicio" required>
+        <input type="date" id="fechaFin" required>
+        <input type="number" id="salario" placeholder="Salario (Bs)" required>
+        <button type="submit">Guardar Contrato</button>
+      </form>
+
+      <h2>📋 Lista de Contratos</h2>
+      <table id="tablaContratos">
+        <thead>
+          <tr>
+            <th>Empleado</th>
+            <th>Puesto</th>
+            <th>Inicio</th>
+            <th>Fin</th>
+            <th>Salario</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Sistema de Recursos Humanos | Desarrollado por Jorge Luis</p>
+  </footer>
+
+  <script>
+    // ===============================
+    // SISTEMA DE CONTRATOS
+    // ===============================
+
+    const formContrato = document.getElementById("formContrato");
+    const tablaContratos = document.querySelector("#tablaContratos tbody");
+
+    // Cargar datos guardados (si existen)
+    let contratos = JSON.parse(localStorage.getItem("contratos")) || [];
+
+    // Mostrar los contratos guardados
+    function mostrarContratos() {
+      tablaContratos.innerHTML = "";
+      contratos.forEach((c, index) => {
+        const fila = `
+          <tr>
+            <td>${c.nombreEmpleado}</td>
+            <td>${c.puesto}</td>
+            <td>${c.fechaInicio}</td>
+            <td>${c.fechaFin}</td>
+            <td>${c.salario} Bs</td>
+            <td>
+              <button onclick="eliminarContrato(${index})" style="background-color: red;">🗑️ Eliminar</button>
+            </td>
+          </tr>
+        `;
+        tablaContratos.innerHTML += fila;
+      });
+    }
+
+    mostrarContratos();
+
+    // Agregar contrato
+    formContrato.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const nuevoContrato = {
+        nombreEmpleado: document.getElementById("nombreEmpleado").value,
+        puesto: document.getElementById("puesto").value,
+        fechaInicio: document.getElementById("fechaInicio").value,
+        fechaFin: document.getElementById("fechaFin").value,
+        salario: document.getElementById("salario").value
+      };
+
+      contratos.push(nuevoContrato);
+      localStorage.setItem("contratos", JSON.stringify(contratos));
+
+      formContrato.reset();
+      mostrarContratos();
+      alert("✅ Contrato guardado correctamente.");
+    });
+
+    // Eliminar contrato
+    function eliminarContrato(index) {
+      if (confirm("¿Seguro que deseas eliminar este contrato?")) {
+        contratos.splice(index, 1);
+        localStorage.setItem("contratos", JSON.stringify(contratos));
+        mostrarContratos();
+      }
+    }
+  </script>
+
+</body>
+</html>

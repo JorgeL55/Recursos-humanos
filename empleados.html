@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Recursos Humanos - Empleados</title>
+  <style>
+    /* ==== ESTILOS GENERALES ==== */
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  background-color: #f4f6f9;
+  color: #333;
+}
+
+header {
+  background-color: #004aad;
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+nav {
+  background-color: #00337a;
+  display: flex;
+  justify-content: center;
+  padding: 10px 0;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 0 20px;
+  padding: 8px 15px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  background-color: #0056b3;
+}
+
+/* ==== CONTENIDO PRINCIPAL ==== */
+main {
+  padding: 20px;
+}
+
+.seccion {
+  display: none;
+}
+
+.seccion.activa {
+  display: block;
+  animation: fadeIn 0.3s ease-in;
+}
+
+/* ==== FORMULARIOS ==== */
+form {
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+form h2 {
+  color: #004aad;
+  margin-bottom: 15px;
+}
+
+input, select, textarea, button {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+button {
+  background-color: #007bff;
+  color: white;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+/* ==== TABLAS ==== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background-color: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+th, td {
+  padding: 10px 15px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+th {
+  background-color: #004aad;
+  color: white;
+}
+
+tr:hover {
+  background-color: #f1f5ff;
+}
+
+/* ==== PIE DE PÁGINA ==== */
+footer {
+  text-align: center;
+  background-color: #002b5b;
+  color: white;
+  padding: 15px;
+  position: relative;
+  bottom: 0;
+  width: 100%;
+}
+
+/* ==== ANIMACIONES ==== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>👩‍💼 Sistema de Recursos Humanos</h1>
+  </header>
+
+  <nav>
+    <a href="index.html" onclick="mostrarSeccion('inicio')">Contratos</a>
+    <a href="contratos.html" onclick="mostrarSeccion('contratos')">Contratos</a>
+    <a href="sueldos.html" onclick="mostrarSeccion('sueldos')">Sueldos</a>
+    <a href="vacaciones.html" onclick="mostrarSeccion('vacaciones')">Vacaciones</a>
+    <a href="nomina.html" onclick="mostrarSeccion('nomina')">Nomina</a>
+  </nav>
+
+  <main>
+    <!-- EMPLEADOS -->
+    <section id="empleados" class="seccion activa">
+      <h2>👥 Registro de Empleados</h2>
+      <form id="formEmpleado">
+        <input type="text" id="nombre" placeholder="Nombre completo" required />
+        <input type="text" id="cargo" placeholder="Cargo" required />
+        <input type="number" id="salario" placeholder="Salario mensual" required />
+        <input type="date" id="fechaIngreso" placeholder="Fecha de ingreso" required />
+        <button type="submit">Guardar Empleado</button>
+      </form>
+
+      <table id="tablaEmpleados">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Cargo</th>
+            <th>Salario</th>
+            <th>Fecha Ingreso</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- CONTRATOS -->
+    <section id="contratos" class="seccion">
+      <h2>📄 Contratos Laborales</h2>
+      <form id="formContrato">
+        <input type="text" id="empleadoContrato" placeholder="Empleado" required />
+        <input type="text" id="tipoContrato" placeholder="Tipo de contrato (Plazo fijo, Indefinido...)" required />
+        <input type="date" id="fechaInicio" required />
+        <input type="date" id="fechaFin" required />
+        <button type="submit">Guardar Contrato</button>
+      </form>
+
+      <button onclick="imprimirEmpleados()" class="btn-imprimir">🖨 Imprimir Empleados</button>
+
+      <table id="tablaContratos">
+        <thead>
+          <tr>
+            <th>Empleado</th>
+            <th>Tipo</th>
+            <th>Inicio</th>
+            <th>Fin</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- SUELDOS -->
+    <section id="sueldos" class="seccion">
+      <h2>💰 Control de Sueldos</h2>
+      <form id="formSueldo">
+        <input type="text" id="empleadoSueldo" placeholder="Empleado" required />
+        <input type="number" id="monto" placeholder="Monto pagado" required />
+        <input type="month" id="mesPago" required />
+        <button type="submit">Registrar Pago</button>
+      </form>
+
+      <table id="tablaSueldos">
+        <thead>
+          <tr>
+            <th>Empleado</th>
+            <th>Monto</th>
+            <th>Mes</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- VACACIONES -->
+    <section id="vacaciones" class="seccion">
+      <h2>🏖️ Solicitudes de Vacaciones</h2>
+      <form id="formVacacion">
+        <input type="text" id="empleadoVacacion" placeholder="Empleado" required />
+        <input type="date" id="inicioVacacion" required />
+        <input type="date" id="finVacacion" required />
+        <button type="submit">Registrar Vacación</button>
+      </form>
+
+      <table id="tablaVacaciones">
+        <thead>
+          <tr>
+            <th>Empleado</th>
+            <th>Inicio</th>
+            <th>Fin</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Sistema de Recursos Humanos | Desarrollado por Jorge Luis</p>
+  </footer>
+
+  <script>
+    // ========= FUNCIONES GENERALES =========
+    function mostrarSeccion(id) {
+      document.querySelectorAll(".seccion").forEach(sec => sec.classList.remove("activa"));
+      document.getElementById(id).classList.add("activa");
+    }
+
+    // ========= EMPLEADOS =========
+    const formEmpleado = document.getElementById("formEmpleado");
+    const tablaEmpleados = document.querySelector("#tablaEmpleados tbody");
+    let empleados = JSON.parse(localStorage.getItem("empleados")) || [];
+
+    function mostrarEmpleados() {
+      tablaEmpleados.innerHTML = "";
+      empleados.forEach((emp, index) => {
+        const fila = `
+          <tr>
+            <td>${emp.nombre}</td>
+            <td>${emp.cargo}</td>
+            <td>$${emp.salario}</td>
+            <td>${emp.fechaIngreso}</td>
+            <td>
+              <button onclick="eliminarEmpleado(${index})">🗑️ Eliminar</button>
+            </td>
+          </tr>`;
+        tablaEmpleados.innerHTML += fila;
+      });
+    }
+
+    formEmpleado.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nuevo = {
+        nombre: nombre.value,
+        cargo: cargo.value,
+        salario: salario.value,
+        fechaIngreso: fechaIngreso.value
+      };
+      empleados.push(nuevo);
+      localStorage.setItem("empleados", JSON.stringify(empleados));
+      formEmpleado.reset();
+      mostrarEmpleados();
+    });
+
+    function eliminarEmpleado(index) {
+      if (confirm("¿Deseas eliminar este empleado?")) {
+        empleados.splice(index, 1);
+        localStorage.setItem("empleados", JSON.stringify(empleados));
+        mostrarEmpleados();
+      }
+    }
+
+    mostrarEmpleados();
+
+    // ========= CONTRATOS =========
+    const formContrato = document.getElementById("formContrato");
+    const tablaContratos = document.querySelector("#tablaContratos tbody");
+    let contratos = JSON.parse(localStorage.getItem("contratos")) || [];
+
+    formContrato.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nuevo = {
+        empleado: empleadoContrato.value,
+        tipo: tipoContrato.value,
+        inicio: fechaInicio.value,
+        fin: fechaFin.value
+      };
+      contratos.push(nuevo);
+      localStorage.setItem("contratos", JSON.stringify(contratos));
+      formContrato.reset();
+      mostrarContratos();
+    });
+
+    function mostrarContratos() {
+      tablaContratos.innerHTML = "";
+      contratos.forEach(c => {
+        const fila = `
+          <tr>
+            <td>${c.empleado}</td>
+            <td>${c.tipo}</td>
+            <td>${c.inicio}</td>
+            <td>${c.fin}</td>
+          </tr>`;
+        tablaContratos.innerHTML += fila;
+      });
+    }
+    mostrarContratos();
+
+    // ========= SUELDOS =========
+    const formSueldo = document.getElementById("formSueldo");
+    const tablaSueldos = document.querySelector("#tablaSueldos tbody");
+    let sueldos = JSON.parse(localStorage.getItem("sueldos")) || [];
+
+    formSueldo.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nuevo = {
+        empleado: empleadoSueldo.value,
+        monto: monto.value,
+        mes: mesPago.value
+      };
+      sueldos.push(nuevo);
+      localStorage.setItem("sueldos", JSON.stringify(sueldos));
+      formSueldo.reset();
+      mostrarSueldos();
+    });
+
+    function mostrarSueldos() {
+      tablaSueldos.innerHTML = "";
+      sueldos.forEach(s => {
+        const fila = `
+          <tr>
+            <td>${s.empleado}</td>
+            <td>$${s.monto}</td>
+            <td>${s.mes}</td>
+          </tr>`;
+        tablaSueldos.innerHTML += fila;
+      });
+    }
+    mostrarSueldos();
+
+    // ========= VACACIONES =========
+    const formVacacion = document.getElementById("formVacacion");
+    const tablaVacaciones = document.querySelector("#tablaVacaciones tbody");
+    let vacaciones = JSON.parse(localStorage.getItem("vacaciones")) || [];
+
+    formVacacion.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nuevo = {
+        empleado: empleadoVacacion.value,
+        inicio: inicioVacacion.value,
+        fin: finVacacion.value
+      };
+      vacaciones.push(nuevo);
+      localStorage.setItem("vacaciones", JSON.stringify(vacaciones));
+      formVacacion.reset();
+      mostrarVacaciones();
+    });
+
+    function mostrarVacaciones() {
+      tablaVacaciones.innerHTML = "";
+      vacaciones.forEach(v => {
+        const fila = `
+          <tr>
+            <td>${v.empleado}</td>
+            <td>${v.inicio}</td>
+            <td>${v.fin}</td>
+          </tr>`;
+        tablaVacaciones.innerHTML += fila;
+      });
+    }
+    mostrarVacaciones();
+  </script>
+</body>
+</html>
+

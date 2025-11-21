@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión de Vacaciones - RRHH</title>
+
+  <style>
+      /* ==== ESTILOS GENERALES ==== */
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  background-color: #f4f6f9;
+  color: #333;
+}
+
+header {
+  background-color: #004aad;
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+nav {
+  background-color: #00337a;
+  display: flex;
+  justify-content: center;
+  padding: 10px 0;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 0 20px;
+  padding: 8px 15px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  background-color: #0056b3;
+}
+
+/* ==== CONTENIDO PRINCIPAL ==== */
+main {
+  padding: 20px;
+}
+
+.seccion {
+  display: none;
+}
+
+.seccion.activa {
+  display: block;
+  animation: fadeIn 0.3s ease-in;
+}
+
+/* ==== FORMULARIOS ==== */
+form {
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+form h2 {
+  color: #004aad;
+  margin-bottom: 15px;
+}
+
+input, select, textarea, button {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+button {
+  background-color: #007bff;
+  color: white;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+/* ==== TABLAS ==== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background-color: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+th, td {
+  padding: 10px 15px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+th {
+  background-color: #004aad;
+  color: white;
+}
+
+tr:hover {
+  background-color: #f1f5ff;
+}
+
+/* ==== PIE DE PÁGINA ==== */
+footer {
+  text-align: center;
+  background-color: #002b5b;
+  color: white;
+  padding: 15px;
+  position: relative;
+  bottom: 0;
+  width: 100%;
+}
+
+/* ==== ANIMACIONES ==== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+    
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>🏖️ Sistema de Vacaciones - Recursos Humanos</h1>
+  </header>
+
+   <nav>
+   <a href="index.html" onclick="mostrarSeccion('inicio')">Inicio</a>  
+   <a href="empleados.html" onclick="mostrarSeccion('inicio')">Inicio</a>  
+    <a href="contratos.html" onclick="mostrarSeccion('contratos')">Contratos</a>
+    <a href="sueldos.html" onclick="mostrarSeccion('sueldos')">Sueldos</a>
+    <a href="nomina.html" onclick="mostrarSeccion('nomina')">Nomina</a>
+  </nav>
+  <main>
+    <form id="formVacaciones">
+      <h2>Registrar Solicitud de Vacaciones</h2>
+      <input type="text" id="empleado" placeholder="Nombre del empleado" required />
+      <input type="date" id="inicio" required />
+      <input type="date" id="fin" required />
+      <select id="estado" required>
+        <option value="">Seleccionar estado</option>
+        <option value="Pendiente">Pendiente</option>
+        <option value="Aprobada">Aprobada</option>
+        <option value="Rechazada">Rechazada</option>
+      </select>
+      <button type="submit">Guardar Solicitud</button>
+    </form>
+
+    <table id="tablaVacaciones">
+      <thead>
+        <tr>
+          <th>Empleado</th>
+          <th>Inicio</th>
+          <th>Fin</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </main>
+
+  <footer>
+    <p>© 2025 Sistema de Recursos Humanos - Gestión de Vacaciones</p>
+  </footer>
+
+  <script>
+    // =============================
+    // SISTEMA DE VACACIONES
+    // =============================
+    const formVacaciones = document.getElementById("formVacaciones");
+    const tablaVacaciones = document.querySelector("#tablaVacaciones tbody");
+
+    // Cargar solicitudes guardadas del almacenamiento local
+    let vacaciones = JSON.parse(localStorage.getItem("vacaciones")) || [];
+
+    // Guardar una nueva solicitud
+    formVacaciones.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const nueva = {
+        id: Date.now(),
+        empleado: document.getElementById("empleado").value,
+        inicio: document.getElementById("inicio").value,
+        fin: document.getElementById("fin").value,
+        estado: document.getElementById("estado").value
+      };
+
+      vacaciones.push(nueva);
+      localStorage.setItem("vacaciones", JSON.stringify(vacaciones));
+
+      mostrarVacaciones();
+      formVacaciones.reset();
+    });
+
+    // Mostrar todas las solicitudes
+    function mostrarVacaciones() {
+      tablaVacaciones.innerHTML = "";
+      vacaciones.forEach((v) => {
+        const fila = document.createElement("tr");
+        fila.innerHTML = `
+          <td>${v.empleado}</td>
+          <td>${v.inicio}</td>
+          <td>${v.fin}</td>
+          <td>${v.estado}</td>
+          <td>
+            <button class="eliminar" onclick="eliminarVacacion(${v.id})">🗑 Eliminar</button>
+          </td>
+        `;
+        tablaVacaciones.appendChild(fila);
+      });
+    }
+
+    // Eliminar una solicitud
+    function eliminarVacacion(id) {
+      vacaciones = vacaciones.filter(v => v.id !== id);
+      localStorage.setItem("vacaciones", JSON.stringify(vacaciones));
+      mostrarVacaciones();
+    }
+
+    // Mostrar los datos al cargar
+    mostrarVacaciones();
+  </script>
+</body>
+</html>
+
